@@ -64,7 +64,15 @@
           [class.other-message]="msg.senderId !== currentUserId">
           <div class="message-bubble">
             {{ msg.text }}
-            <div class="message-time">{{ msg.timestamp | date:'shortTime' }}</div>
+            <div class="message-time">
+              {{ msg.createdAt | date:'shortTime' }}
+
+              @if(msg.senderId === currentUserId){
+              <span class="message-status">
+                {{ msg.status }}
+              </span>
+              }
+            </div>
           </div>
         </div>
         }
